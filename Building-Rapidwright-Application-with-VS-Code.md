@@ -5,4 +5,4 @@ This page describes how to download and compile Rapidwright, and use it in your 
 
   - Clone rapidwright to your machine:
 
-    https://github.com/Xilinx/RapidWright
+    `https://github.com/Xilinx/RapidWright`
