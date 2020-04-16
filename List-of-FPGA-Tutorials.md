@@ -6,7 +6,9 @@
 ## Linux on FPGAs 
 
 ### Creating custom Linux drivers
-  * http://linux427.groups.et.byu.net/wiki/doku.php?id=lab_4
+  * See resources here: [[http://linux427.groups.et.byu.net/wiki/doku.php?id=start]]. Specifically:
+    * Creating your first kernel driver: [[http://linux427.groups.et.byu.net/wiki/doku.php?id=lab_4]]
+    * [[http://linux427.groups.et.byu.net/wiki/doku.php?id=linux_dt|Linux Platform Devices and the Device Tree]]
 
 ### Creating custom Linux Images
   * (Coming soon) [[Creating a custom Linux image for the Ultra96 board]]
