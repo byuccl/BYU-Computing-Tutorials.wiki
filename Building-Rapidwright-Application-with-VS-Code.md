@@ -7,3 +7,5 @@ This page describes how to download and compile Rapidwright, and use it in your 
 
     mkdir ~/rapidwright
     git clone https://github.com/Xilinx/RapidWright ~/rapidwright
+
+Test
