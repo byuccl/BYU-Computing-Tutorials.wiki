@@ -9,4 +9,15 @@ mkdir ~/rapidwright
 git clone https://github.com/Xilinx/RapidWright ~/rapidwright
 ```
 
+  - Update to the version you want to use:
+```
+cd ~/rapidwright
+git checkout v2018.3.2-beta
+```
+
+  - If you are using a version of Rapidwright 2018 or earlier, you need to fix the code directory structure in order for it to compile with Gradle:
+    - `mkdir src`
+    - `mv com src`
+    - Then edit the `build.gradle` file, and update the line `srcDirs = ['com']` to `srcDirs = ['src']`
+
 Test
