@@ -22,3 +22,4 @@ git checkout v2018.3.2-beta
   - `~/rapidwright/data/*`
   - `~/rapidwright/jars/*`
 5. Build Rapidwright: `gradle build`
+  - RapidWright will be compiled into `build/libs/rapidwright.jar`
