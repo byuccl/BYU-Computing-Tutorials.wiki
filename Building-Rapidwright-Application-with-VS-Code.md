@@ -18,4 +18,6 @@ git checkout v2018.3.2-beta
     - `mv com src`
     - Then edit the `build.gradle` file, and update the line `srcDirs = ['com']` to `srcDirs = ['src']`
 
+4. Download the data and jar files:
+
 4. Build Rapidwright: `gradle build`
