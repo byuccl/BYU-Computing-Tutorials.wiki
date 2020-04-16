@@ -4,8 +4,10 @@ This page describes how to download and compile Rapidwright, and use it in your 
 # Download and Compile Rapidwright
 
   * Clone rapidwright to your machine:
-
-    mkdir ~/rapidwright
-    git clone https://github.com/Xilinx/RapidWright ~/rapidwright
+    
+```
+mkdir ~/rapidwright
+git clone https://github.com/Xilinx/RapidWright ~/rapidwright
+```
 
 Test
