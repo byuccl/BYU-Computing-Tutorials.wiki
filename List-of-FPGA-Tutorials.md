@@ -8,7 +8,7 @@
 ### Creating custom Linux drivers
   * See resources here: [[http://linux427.groups.et.byu.net/wiki/doku.php?id=start]]. Specifically:
     * Creating your first kernel driver: [[http://linux427.groups.et.byu.net/wiki/doku.php?id=lab_4]]
-    * [[http://linux427.groups.et.byu.net/wiki/doku.php?id=linux_dt|Linux Platform Devices and the Device Tree]]
+    * [[Linux Platform Devices and the Device Tree|http://linux427.groups.et.byu.net/wiki/doku.php?id=linux_dt]]
 
 ### Creating custom Linux Images
   * (Coming soon) [[Creating a custom Linux image for the Ultra96 board]]
