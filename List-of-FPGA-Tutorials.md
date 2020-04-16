@@ -8,6 +8,7 @@
 ### Creating custom Linux drivers
   * See resources here: [[http://linux427.groups.et.byu.net/wiki/doku.php?id=start]]. Specifically:
     * [[Lab 4 about creating your first device driver|http://linux427.groups.et.byu.net/wiki/doku.php?id=lab_4]]
+    * [[Linux Device Drivers|http://linux427.groups.et.byu.net/wiki/doku.php?id=linux_drivers]]
     * [[Linux Platform Devices and the Device Tree|http://linux427.groups.et.byu.net/wiki/doku.php?id=linux_dt]]
 
 ### Creating custom Linux Images
