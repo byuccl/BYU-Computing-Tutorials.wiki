@@ -26,3 +26,7 @@ git checkout v2018.3.2-beta
 
 
 # Creating your own RapidWright Application
+
+1. Set the environment variable `RAPIDWRIGHT_PATH` to be the installation path of rapidwright.
+
+export RAPIDWRIGHT_PATH=/mnt/c/Users/Jeff/shorts/rapidwright
