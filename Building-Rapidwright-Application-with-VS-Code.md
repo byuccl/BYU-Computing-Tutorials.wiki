@@ -18,6 +18,8 @@ git checkout v2018.3.2-beta
     - `mv com src`
     - Then edit the `build.gradle` file, and update the line `srcDirs = ['com']` to `srcDirs = ['src']`
 
-4. Download the data and jar files:
+4. Navigate to the [appropriate release of RapidWright](https://github.com/Xilinx/RapidWright/releases) for the version you are using and download the ''rapidwright_data.zip'' and ''rapidwright_jars.zip'' file.  Extract these files and place them such that you have this file structure:
+  - `~/rapidwright/data/*`
+  - `~/rapidwright/jars/*`
 
 4. Build Rapidwright: `gradle build`
