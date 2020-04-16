@@ -21,5 +21,4 @@ git checkout v2018.3.2-beta
 4. Navigate to the [appropriate release of RapidWright](https://github.com/Xilinx/RapidWright/releases) for the version you are using and download the ''rapidwright_data.zip'' and ''rapidwright_jars.zip'' file.  Extract these files and place them such that you have this file structure:
   - `~/rapidwright/data/*`
   - `~/rapidwright/jars/*`
-
-4. Build Rapidwright: `gradle build`
+5. Build Rapidwright: `gradle build`
