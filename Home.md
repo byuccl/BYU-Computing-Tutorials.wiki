@@ -19,3 +19,6 @@
 ### Creating custom Linux Images
   * (Coming soon) [[Creating a custom Linux image for the Ultra96 board]]
   * (Coming soon) [[Creating a custom Linux image for the UltraZed board]]
+
+## Basic Tutorials on Tools/Techniques
+  * [Tcl for Vivado] (TclVivado)
