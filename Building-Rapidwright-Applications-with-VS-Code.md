@@ -29,7 +29,7 @@ git checkout v2018.3.2-beta
 
 1. Set the environment variable `RAPIDWRIGHT_PATH` to be the installation path of RapidWright. You can do this by adding something like this to the end of your `~/.profile` file.  Make sure you re-launch your terminal after making this change.
 ```
-export RAPIDWRIGHT_PATH=/mnt/c/Users/Jeff/shorts/rapidwright
+export RAPIDWRIGHT_PATH=/mnt/c/Users/Jeff/rapidwright
 ```
 2. Navigate to the example project in this repo (https://github.com/byuccl/FPGA-Tutorials/tree/master/rapidwright_example)
 
