@@ -22,8 +22,9 @@ Thus, you can work in whatever mode is mode comfortable.  DON'T FORGET - you can
 ## Basic Compile Script
 Here is a full compilation script to give an example of how you might compile a design using a script:
 
-    # Define a procedure (function) to compile all the .sv, .v, and .vhd files in a directory.
-    # top is the name of the top level module
+    # Define a procedure (function)
+    # It will compile all the .sv, .v, and .vhd files in a directory.
+    # top is the name of the top level module in the design
     proc compile {top} {
         puts "Closing any designs that are currently open..."
         puts ""
@@ -67,10 +68,8 @@ Here is a full compilation script to give an example of how you might compile a 
         
         puts "All done..."
     
-        # You might want to close the project at this point
-        # But, probably not - you may want to do other things before closing
+        # You might want to close the project at this pint, but probably not
         #close_project
     
         }
     
-
