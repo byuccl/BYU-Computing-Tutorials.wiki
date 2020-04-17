@@ -4,7 +4,7 @@ There are lots of other references out htere you should learn to work with.  One
 
 Also, typing part of a command name in the Tcl command prompt and hitting <ESC> will show all the commands that start with that.  Then, typing the command name followed by -help will give you all the details on the command.
 
-### Running Vivado: Command Line vs. Gui Mode
+## Running Vivado: Command Line vs. Gui Mode
 
 You can start Vivado multiple ways from an O/S command line (note that the # character starts a comment whenever you see them):
 
@@ -203,5 +203,60 @@ The code fragment above shows how to loop across the elements of a list:
 
 And, that code shows how to use other data structures such as a dictionary (dict).
 
-## Tcl vs. the Vivado GUI
-In order to fully understand the range 
+## Properties
+Everything in Vivado has properties. Above, we saw how to get the TOP property associated with the current design.  Here is an example of how to see all the properties associated with a cell:
+
+
+    Vivado% report_property [get_cells a_IBUF_inst]
+    Property            Type    Read-only  Value
+    BEL                 string  false      IOB33.INBUF_EN
+    CLASS               string  true       cell
+    FILE_NAME           string  true       /home/nelson/exampleVivadoDesigns/add/add.sv
+    IOSTANDARD          string  true       LVCMOS33
+    IS_BEL_FIXED        bool    false      0
+    IS_BLACKBOX         bool    true       0
+    IS_DEBUGGABLE       bool    true       1
+    IS_LOC_FIXED        bool    false      1
+    IS_ORIG_CELL        bool    true       0
+    IS_PRIMITIVE        bool    true       1
+    IS_REUSED           bool    true       0
+    IS_SEQUENTIAL       bool    true       0
+    LINE_NUMBER         int     true       1
+    LOC                 site    false      IOB_X0Y101
+    NAME                string  true       a_IBUF_inst
+    PRIMITIVE_COUNT     int     true       1
+    PRIMITIVE_GROUP     enum    true       IO
+    PRIMITIVE_LEVEL     enum    true       LEAF
+    PRIMITIVE_SUBGROUP  enum    true       ibuf
+    PRIMITIVE_TYPE      enum    true       IO.ibuf.IBUF
+    REF_NAME            string  true       IBUF
+    REUSE_STATUS        enum    true       
+    SLR_INDEX           int     true       0
+    STATUS              enum    true       FIXED 
+
+So, how to learn even what properties an object has?  The command above is one way.  
+
+### Filtering on Properties
+You can filter on properties when you use a command like "get_cells".  Here is one:
+
+    get_pins * -filter {DIRECTION == IN && NAME !~ "*RESET*"}
+
+This will return all the pins whose direction is IN and whose name does NOT contain the reset substring in their NAME property.
+
+## Tcl and the Vivado GUI
+In order to fully understand the range of things you do you need to get a copy of [Vivado Design Suite Tcl Command Reference Guide (2019.1)](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2019_1/ug835-vivado-tcl-commands.pdf) and use it as your reference.
+
+You should also run the Vivado GUI and do some comparisons.  Examples follow.
+
+### Cell Properties
+  * Start the Vivado GUI (start_gui), click on the "Netlist Tab" (upper center), click on a cell, and see the window below that opens to show you all there is to know about that cell.
+  * In the Tcl Console figure out the Tcl commands to show you what the GUI is showing you.
+
+### Net Properties
+  * Repeat the above but for the nets in the design (click tab next to "Netlist Tab').
+### Device Properties
+  * Click on the FPGA layout figure (right side of screen).
+  * Whatever you clicked will show up where the cell properties window used to be.  It will probably be a clock region. 
+  * See how to access it and its properties using Tcl.
+  * Now, zoom in and click on smaller things like tiles, sites, wires, LUTs, etc.  In each case, compare what the GUI shows in that center info window with what you can query 
+  *
