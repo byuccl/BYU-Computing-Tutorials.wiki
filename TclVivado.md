@@ -3,6 +3,7 @@ Vivado can be 100% controlled using Tcl from a command prompt.  This makes it po
 ### Command Line vs. Gui Mode
 
 You can start Vivado multiple ways from an O/S command line:
+
     vivado  # Start normally with GUI
     
     vivado -mode tcl   # Start in command line mode
@@ -11,6 +12,7 @@ You can start Vivado multiple ways from an O/S command line:
     vivado -log /tmp/vivado.log -journal /tmp/vivado.jou
 
 Later, you can turn the GUI on and off from the Tcl command line as you like:
+
     start_gui
     
     stop_gui
