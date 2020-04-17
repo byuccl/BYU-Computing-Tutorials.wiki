@@ -2,7 +2,7 @@ Vivado can be 100% controlled using Tcl from a command prompt.  This makes it po
 
 There are lots of other references out htere you should learn to work with.  One is: [Vivado Design Suite Tcl Command Reference Guide (2019.1)](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2019_1/ug835-vivado-tcl-commands.pdf).
 
-Also, typing part of a command name in the Tcl command prompt and hitting <ESC> will show all the commands that start with that.  Then, typing the command name followed by -help will give you all the details on the command.
+Also, typing part of a command name in the Tcl command prompt and hitting ESC will show all the commands that start with that.  Then, typing the command name followed by -help will give you all the details on the command.
 
 ## Running Vivado: Command Line vs. Gui Mode
 
