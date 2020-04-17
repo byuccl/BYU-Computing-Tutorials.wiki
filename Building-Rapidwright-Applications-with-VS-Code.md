@@ -27,6 +27,8 @@ git checkout v2018.3.2-beta
 
 # Creating your own RapidWright Application
 
-1. Set the environment variable `RAPIDWRIGHT_PATH` to be the installation path of rapidwright.
-
+1. Set the environment variable `RAPIDWRIGHT_PATH` to be the installation path of RapidWright. You can do this by adding something like this to the end of your `~/.profile` file.  Make sure you re-launch your terminal after making this change.
+```
 export RAPIDWRIGHT_PATH=/mnt/c/Users/Jeff/shorts/rapidwright
+```
+2. Go to the example project (https://github.com/byuccl/FPGA-Tutorials/tree/master/rapidwright_example)
