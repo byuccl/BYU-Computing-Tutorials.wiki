@@ -267,4 +267,6 @@ You should also run the Vivado GUI and do some comparisons.  Examples follow.
   1. For a given switchbox in the device, print out all the wires in the switchbox and where their endpoints are located.
 
 
+------------------------------------
+
 Initially created by Brent Nelson, April 2020 (happy coronavirus!).
