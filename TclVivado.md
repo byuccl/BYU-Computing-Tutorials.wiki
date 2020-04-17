@@ -265,3 +265,6 @@ You should also run the Vivado GUI and do some comparisons.  Examples follow.
   1. Expand the print_cell_statistics procedure above to print additional information on the design.  If the cells are placed, print where they are placed.  If the nets are routed, print all the pips or wires that make them up.
   1. Print an analysis of the device loaded.  How many rows and columns does it have?  How many I/O pins?  How many I/O banks?  How many CLB tiles?  How many LUT BELs?  How many BRAM tiles or sites?  
   1. For a given switchbox in the device, print out all the wires in the switchbox and where their endpoints are located.
+
+
+Initially created by Brent Nelson, April 2020 (happy coronavirus!).
