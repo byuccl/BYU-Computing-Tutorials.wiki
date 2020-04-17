@@ -263,6 +263,11 @@ You should also run the Vivado GUI and do some comparisons.  Examples follow.
   * See how to access it and its properties using Tcl.
   * Now, zoom in and click on smaller things like tiles, sites, wires, LUTs, etc.  In each case, compare what the GUI shows in that info window with what you can query using Tcl.
 
+### Mixing Commands and GUI
+  * Select a cell.  This can be done by clicking it in the netlist view.  Or, you can do it with Tcl commands: "select_objects [get_cells a*].
+  * Choose "Fit Selection" from the View menu to zoom in on that cell.
+  * Can you find Tcl commands to do the equivalent?  At the time this was written you cannot control the viewport using Tcl.  Bummer.  So, you can select things and modify the design but you have to use the menus or keyboard shortcuts to zoom and pan around. Maybe someday they will change this.
+
 ### Some Example Exercises
   1. Expand the print_cell_statistics Tcl procedure above to print additional information on the design.  If the cells are placed, print where they are placed.  If the nets are routed, print all the pips or wires that make them up.  Print other properties of the cell (the library cell they map to, their type, ...).
   1. Print an analysis of the loaded device.  How many rows and columns does it have?  How many I/O pins?  How many I/O banks?  How many CLB tiles?  How many LUT BELs?  How many BRAM tiles or sites?  
