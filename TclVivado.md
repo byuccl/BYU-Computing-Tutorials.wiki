@@ -252,6 +252,8 @@ You should also run the Vivado GUI and do some comparisons.  Examples follow.
   * Start the Vivado GUI (start_gui), click on the "Netlist Tab" (upper center), click on a cell, and see the window below that opens to show you all there is to know about that cell.
   * In the Tcl Console figure out the Tcl commands to show you what the GUI is showing you.
 
+![](images/Vivado1.png)
+
 ### Net Properties
   * Repeat the above but for the nets in the design (click tab next to "Netlist Tab').
 
