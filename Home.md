@@ -1,5 +1,3 @@
-# Tutorials/Resources
-
 ## Lab/Computer Setup
   * [[What Operating System should I use?|os]]
   * [[How do I connect to my machine in the lab remotely?|remote access]]
