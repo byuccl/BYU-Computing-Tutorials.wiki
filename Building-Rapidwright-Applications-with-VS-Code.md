@@ -49,4 +49,6 @@ dependencies {
     * This extension requires the use of a _gradle wrapper_. Create a gradle wrapper by running `gradle wrapper` in the example directory.
     * You should now see a sub-menu called **GRADLE TASKS** in the left-hand side of VSCode.  This allows you to directly run the **build** and **run** commands from VSCode.
     * After you run the commands, they will be available through VSCode tasks: _F1->Tasks: Run Task->gradle: run_
+  * With VSCode correctly parsing your Gradle build, you will also be able to run and debug your code directly from VSCode:
+
 ![](https://github.com/byuccl/FPGA-Tutorials/raw/master/rapidwright_example/image.png)
