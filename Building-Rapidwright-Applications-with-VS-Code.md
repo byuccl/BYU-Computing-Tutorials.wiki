@@ -46,6 +46,6 @@ dependencies {
 }
 ```
   * Install the `Gradle Tasks` extension.
-    * Create a gradle wrapper by running `gradle wrapper` in the example directory.
+    * This extension requires the use of a _gradle wrapper_. Create a gradle wrapper by running `gradle wrapper` in the example directory.
     * You should now see a sub-menu called **GRADLE TASKS** in the left-hand side of VSCode.  This allows you to directly run the **build** and **run** commands from VSCode.
     * After you run the commands, they will be available through VSCode tasks: _F1->Tasks: Run Task->gradle: run_
