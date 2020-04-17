@@ -6,7 +6,7 @@ Also, typing part of a command name in the Tcl command prompt and hitting <ESC> 
 
 ### Running Vivado: Command Line vs. Gui Mode
 
-You can start Vivado multiple ways from an O/S command line:
+You can start Vivado multiple ways from an O/S command line (note that the # character starts a comment whenever you see them):
 
     vivado  # Start normally with GUI
     
