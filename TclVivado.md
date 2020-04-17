@@ -254,9 +254,14 @@ You should also run the Vivado GUI and do some comparisons.  Examples follow.
 
 ### Net Properties
   * Repeat the above but for the nets in the design (click tab next to "Netlist Tab').
+
 ### Device Properties
   * Click on the FPGA layout figure (right side of screen).
-  * Whatever you clicked will show up where the cell properties window used to be.  It will probably be a clock region. 
+  * Whatever you clicked will show up where the cell properties window used to be.  It will probably be a clock region. Its properties will be displayed in the center info window.
   * See how to access it and its properties using Tcl.
-  * Now, zoom in and click on smaller things like tiles, sites, wires, LUTs, etc.  In each case, compare what the GUI shows in that center info window with what you can query 
-  *
+  * Now, zoom in and click on smaller things like tiles, sites, wires, LUTs, etc.  In each case, compare what the GUI shows in that center info window with what you can query using Tcl.
+
+### Some Example Exercises
+  1. Expand the print_cell_statistics procedure above to print additional information on the design.  If the cells are placed, print where they are placed.  If the nets are routed, print all the pips or wires that make them up.
+  1. Print an analysis of the device loaded.  How many rows and columns does it have?  How many I/O pins?  How many I/O banks?  How many CLB tiles?  How many LUT BELs?  How many BRAM tiles or sites?  
+  1. For a given switchbox in the device, print out all the wires in the switchbox and where their endpoints are located.
