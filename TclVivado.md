@@ -19,9 +19,6 @@ Later, you can turn the GUI on and off from the Tcl command line as you like:
 
 Thus, you can work in whatever mode is mode comfortable.  DON'T FORGET - you can run all the Tcl commands you want even when in GUI mode from the Tcl Command Line.  But, commands will operate more slowly in GUI mode - if you have lots of processing to do, turn off the GUI while you do it and it will go faster.
 
-## Basic Compile Script
-Here is a full compilation script to give an example of how you might compile a design using a script:
-
     # Define a procedure (function)
     # It will compile all the .sv, .v, and .vhd files in a directory.
     # top is the name of the top level module in the design
@@ -29,10 +26,12 @@ Here is a full compilation script to give an example of how you might compile a 
         puts "Closing any designs that are currently open..."
         puts ""
         close_project -quiet
-    
         puts "Continuing..."
+
+        # Create a design for a specific part
         link_design -part xc7a100t-csg324-3
         
+        # Compile any .sv, .v, and .vhd files that exist
         if {[glob -nocomplain *.sv] != ""} {
     	puts "Reading SV files..."
     	read_verilog -sv [glob *.sv]
@@ -49,10 +48,17 @@ Here is a full compilation script to give an example of how you might compile a 
         puts "Synthesizing design..."
         synth_design -top $top -flatten_hierarchy full 
         
-        # Set I/O characteristics or you will get errors
+        # Here is how you add a .xdc file to the project
+        read_xdc $top.xdc
+        
+        # You will get DRC errors without the next two lineswhen you
+        # generate a bitstream.
         set_property CFGBVS VCCO [current_design]
         set_property CONFIG_VOLTAGE 3.3 [current_design]
-        set_property BITSTREAM.General.UnconstrainedPins {Allow} [current_design]
+
+        # If you don't need an .xdc for pinouts (just generating designs for analysis),
+        # you can include the next line to avoid errors about unconstrained pins.
+        #set_property BITSTREAM.General.UnconstrainedPins {Allow} [current_design]
     
         puts "Placing Design..."
         place_design
@@ -72,4 +78,3 @@ Here is a full compilation script to give an example of how you might compile a 
         #close_project
     
         }
-    
