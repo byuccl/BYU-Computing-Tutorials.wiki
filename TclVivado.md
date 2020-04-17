@@ -8,7 +8,7 @@ You can start Vivado multiple ways from an O/S command line:
     
     vivado -mode tcl   # Start in command line mode
     
-    # Specify where to put .log and .jou files to not put them in the current directory
+    # Specify where to put .log and .jou files
     vivado -log /tmp/vivado.log -journal /tmp/vivado.jou
 
 Later, you can turn the GUI on and off from the Tcl command line as you like:
