@@ -31,4 +31,21 @@ git checkout v2018.3.2-beta
 ```
 export RAPIDWRIGHT_PATH=/mnt/c/Users/Jeff/shorts/rapidwright
 ```
-2. Go to the example project (https://github.com/byuccl/FPGA-Tutorials/tree/master/rapidwright_example)
+2. Navigate to the example project in this repo (https://github.com/byuccl/FPGA-Tutorials/tree/master/rapidwright_example)
+
+3. You can then build the project using `gradle build` and run the class using `gradle run`.
+
+# Using VS Code
+
+There are a few things to note if you are editing Gradle Java projects in VScode:
+  * If you look at the `gradle.build` file, you will see the following.  While this works on the command-line, VSCode has trouble figuring out where your files live when using the environment variable.  Instead, use the commented out line and update the hard-coded path.
+```
+dependencies {
+    compile files(System.env.RAPIDWRIGHT_PATH + '/build/libs/rapidwright.jar')
+    // compile files('/mnt/c/Users/Jeff/rapidwright/build/libs/rapidwright.jar')
+}
+```
+  * Install the `Gradle Tasks` extension.
+    * Create a gradle wrapper by running `gradle wrapper` in the example directory.
+    * You should now see a sub-menu called **GRADLE TASKS** in the left-hand side of VSCode.  This allows you to directly run the **build** and **run** commands from VSCode.
+    * After you run the commands, they will be available through VSCode tasks: _F1->Tasks: Run Task->gradle: run_
