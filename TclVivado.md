@@ -1,5 +1,9 @@
 Vivado can be 100% controlled using Tcl from a command prompt.  This makes it possible to create scripts to do everything you may want to do.  This tutorial will help you get started.
 
+There are lots of other references out htere you should learn to work with.  One is: [Vivado Design Suite Tcl Command Reference Guide (2019.1)](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2019_1/ug835-vivado-tcl-commands.pdf).
+
+Also, typing part of a command name in the Tcl command prompt and hitting <ESC> will show all the commands that start with that.  Then, typing the command name followed by -help will give you all the details on the command.
+
 ### Command Line vs. Gui Mode
 
 You can start Vivado multiple ways from an O/S command line:
@@ -145,7 +149,7 @@ It shows how to open files and write to them.
     ...
     close $fp
 
-It shows how to get the current design, then get the TOP property associated with it:
+It shows how to get the current design, then get the property named TOP associated with it:
 
     [get_property TOP [get_design]]
 
@@ -163,13 +167,13 @@ It shows how to get the length of a list:
 
     [llength [get_cells -hierarchical -quiet]]
 
-Note how function calls are wrapped in [ ... ] when they return something you then want to use.
+Note how commands are wrapped in [ ... ] when they return something you then want to use like in the example above.
 
-If all you wanted was to see a list of cells in the design you could just do:
+If all you wanted was to see a list of cells in the design you could just do this and it would print the list to the screen:
 
     get_cells
 
-If you wanted to assign those to a list you would use the set command:
+If you wanted to assign those to a variable you would use the set command:
 
     set cells [get_cells]
 
@@ -191,3 +195,13 @@ You can filter what you get.  Here is what get_cells returns, then after that, i
     Vivado% get_cells c*
     cin_IBUF_inst cout_OBUF_inst cout_OBUF_inst_i_1
 
+The code fragment above shows how to loop across the elements of a list:
+
+    foreach cell [get_cells -hierarchical]  {
+        dict lappend cell_dictionary [get_property PRIMITIVE_GROUP $cell] $cell
+    }
+
+And, that code shows how to use other data structures such as a dictionary (dict).
+
+## Tcl vs. the Vivado GUI
+In order to fully understand the range 
