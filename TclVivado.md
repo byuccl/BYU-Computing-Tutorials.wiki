@@ -4,7 +4,7 @@ There are lots of other references out htere you should learn to work with.  One
 
 Also, typing part of a command name in the Tcl command prompt and hitting <ESC> will show all the commands that start with that.  Then, typing the command name followed by -help will give you all the details on the command.
 
-### Command Line vs. Gui Mode
+### Running Vivado: Command Line vs. Gui Mode
 
 You can start Vivado multiple ways from an O/S command line:
 
