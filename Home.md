@@ -21,4 +21,4 @@
   * (Coming soon) [[Creating a custom Linux image for the UltraZed board]]
 
 ## Basic Tutorials on Tools/Techniques
-  * [Tcl for Vivado] (TclVivado)
+  * [Tcl for Vivado](TclVivado)
