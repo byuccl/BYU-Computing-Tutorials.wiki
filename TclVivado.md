@@ -19,6 +19,9 @@ Later, you can turn the GUI on and off from the Tcl command line as you like:
 
 Thus, you can work in whatever mode is mode comfortable.  DON'T FORGET - you can run all the Tcl commands you want even when in GUI mode from the Tcl Command Line.  But, commands will operate more slowly in GUI mode - if you have lots of processing to do, turn off the GUI while you do it and it will go faster.
 
+## Compiling a Design
+Here is a basic compilation script which will compile all the HDL files in the current directory.  It gives a starting point for a script you could create for your needs.  
+
     # Define a procedure (function)
     # It will compile all the .sv, .v, and .vhd files in a directory.
     # top is the name of the top level module in the design
@@ -78,3 +81,113 @@ Thus, you can work in whatever mode is mode comfortable.  DON'T FORGET - you can
         #close_project
     
         }
+
+To run this script from a Tcl command prompt, you first need to load it:
+
+    source basicCompile.tcl
+
+Then, you need to actually run it:
+
+    compile mydesign
+
+## A Simple Design Analyzer Script
+To illustrate some other functionality, here is a script which will print out a report on the currently open design. 
+
+    # Print the size statistics of an open Vivado design to the specified file.
+    # Specifically, the number of Cells, number of nets, number of sites, and 
+    # the cell type distribution is printed.
+    # This may be useful to understand the size of designs being used for
+    # benchmark purposes.
+    proc print_cell_statistics { {filename "cell_stats.txt"} } {
+        
+        set fp [open $filename w]
+        
+        puts $fp "Benchmark: [get_property TOP [get_design]]"
+        puts $fp "----------------------"
+        #print size statistics
+        puts $fp "\tCell Count: [llength [get_cells -hierarchical -quiet]]"
+        puts $fp "\tNet Count: [llength [get_nets -hierarchical -quiet]]"
+        puts $fp "\tSite Count: [llength [get_sites -filter IS_USED -quiet]]\n"
+    
+        #print distribution statistics
+        puts $fp "\tCell Distribution: " 
+        set cell_distribution_map [generate_cell_distribution_dictionary]
+        
+        dict for {group cell_list} $cell_distribution_map {
+    	puts $fp "\t\t$group: [llength $cell_list]"					
+        }
+        
+        close $fp
+    }	
+    
+    # Helper function used in print_cell_statistics
+    proc generate_cell_distribution_dictionary { } {
+        set cell_dictionary [dict create] 
+        
+        foreach cell [get_cells -hierarchical]  {
+    	dict lappend cell_dictionary [get_property PRIMITIVE_GROUP $cell] $cell
+        }
+        
+        return $cell_dictionary
+    }	
+
+Some things to note in this code:
+
+There is a single parameter for the print_cell_statistics procedure but it is optional and has a default value given ("cell_stats.txt").  The parameter is called _filename_.
+
+    proc print_cell_statistics { {filename "cell_stats.txt"} } {
+
+It shows how to open files and write to them.
+
+    set fp [open $filename w]
+    ...
+    puts $fp "Benchmark: [get_property TOP [get_design]]"
+    ...
+    close $fp
+
+It shows how to get the current design, then get the TOP property associated with it:
+
+    [get_property TOP [get_design]]
+
+It shows how to set a variable with something and then later refer to it (with a $ sign in front):
+
+    set fp [open $filename w]
+    ...
+    puts $fp "----------------------"
+
+It shows how to get all the cells in the design (the hierarchical flag says to traverse the hierarchy, the -quiet flag says to not print the resulting list to the console):
+
+    [get_cells -hierarchical -quiet]
+
+It shows how to get the length of a list:
+
+    [llength [get_cells -hierarchical -quiet]]
+
+Note how function calls are wrapped in [ ... ] when they return something you then want to use.
+
+If all you wanted was to see a list of cells in the design you could just do:
+
+    get_cells
+
+If you wanted to assign those to a list you would use the set command:
+
+    set cells [get_cells]
+
+Later, you could refer to that list using $ notation:
+
+    puts "Length of list of cells = [llength $cells]"
+
+Or, you could just print the list:
+    
+    puts "Cells = $cells"
+
+There are similar command for getting all kinds of things: tiles, sites, ports, pins, pips, nets, iiobanks, and bels.  In each case, they will return a list.
+
+You can filter what you get.  Here is what get_cells returns, then after that, is another query but asking for just cells that start with the letter 'c' in their name:
+
+    Vivado% get_cells 
+    a_IBUF_inst b_IBUF_inst cin_IBUF_inst cout_OBUF_inst cout_OBUF_inst_i_1 s_OBUF_inst s_OBUF_inst_i_1
+    
+    Vivado% get_cells c*
+    cin_IBUF_inst cout_OBUF_inst cout_OBUF_inst_i_1
+
