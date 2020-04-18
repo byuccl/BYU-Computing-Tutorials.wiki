@@ -275,5 +275,4 @@ You should also run the Vivado GUI and do some comparisons.  Examples follow.
 
 
 ------------------------------------
-
-Initially created by Brent Nelson, April 2020 (happy coronavirus!).
+Created by Brent Nelson, April 2020 (happy coronavirus!).
