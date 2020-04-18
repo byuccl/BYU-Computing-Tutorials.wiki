@@ -22,3 +22,4 @@
 
 ## Basic Tutorials on Tools/Techniques
   * [Tcl for Vivado](TclVivado)
+  * [Python Virtual Environments](PythonVirtualEnvironments)
