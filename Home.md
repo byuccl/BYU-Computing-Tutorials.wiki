@@ -20,6 +20,7 @@
   * (Coming soon) [[Creating a custom Linux image for the Ultra96 board]]
   * (Coming soon) [[Creating a custom Linux image for the UltraZed board]]
 
-## Basic Tutorials on Tools/Techniques
+## Tutorials on Basic Tools/Techniques
+  * [Create a Linux VM](CreateLinuxVM)
   * [Tcl for Vivado](TclVivado)
   * [Python Virtual Environments](PythonVirtualEnvironments)
