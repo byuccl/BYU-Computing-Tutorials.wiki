@@ -24,7 +24,13 @@ Later, you can turn the GUI on and off from the Tcl command line as you like:
 Thus, you can work in whatever mode is mode comfortable.  DON'T FORGET - you can run all the Tcl commands you want even when in GUI mode from the Tcl Command Line.  But, commands will operate more slowly in GUI mode - if you have lots of processing to do, turn off the GUI while you do it and it will go faster.
 
 ## Compiling a Design
-Here is a basic compilation script which will compile all the HDL files in the current directory.  It gives a starting point for a script you could create for your needs.  
+Vivado has two modes of operation: project mode and non-project mode.  
+  * Project mode is what you get when you open the GUI, selected Create New Project, add sources, etc.  You know a project was created this way when there is a .xpr file created and in the directory.
+  * Non-project mode is typically what you get when you just use Tcl commands to read and process HDL files.  
+
+As mentioned above, you can run Vivado in non-GUI mode - non-project mode is what you get when you run Vivado this way and write scripts to create and compile your designs. However, as noted, you can always start and stop the GUI.
+
+Here is a basic compilation script which will compile all the HDL files in the current directory.  It is classical non-project mode and gives a starting point for a script you could create for your needs.  
 
     # Define a procedure (function)
     # It will compile all the .sv, .v, and .vhd files in a directory.
