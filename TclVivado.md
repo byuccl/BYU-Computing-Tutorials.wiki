@@ -8,14 +8,19 @@ Also, typing part of a command name in the Tcl command prompt and hitting ESC wi
 
 You can start Vivado multiple ways from an O/S command line (note that the # character starts a comment whenever you see them):
 
-    vivado  # Start normally with GUI
+    # Start normally with GUI
+    vivado
     
-    vivado -mode tcl   # Start in command line mode
+    # Start in command line mode
+    vivado -mode tcl
+
+    # Just run a tcl script and never create a GUI or a command line
+    vivado -mode batch -source myscript.tcl  
     
     # Specify where to put .log and .jou files
     vivado -log /tmp/vivado.log -journal /tmp/vivado.jou
 
-Later, you can turn the GUI on and off from the Tcl command line as you like:
+For the first two versons above, you can turn the GUI on and off from the Tcl command line as you like:
 
     start_gui
     
