@@ -1,3 +1,8 @@
+## Tutorials on Basic Tools/Techniques
+  * [Create a Linux VM](CreateLinuxVM)
+  * [Tcl for Vivado](TclVivado)
+  * [Python Virtual Environments](PythonVirtualEnvironments)
+
 ## Lab/Computer Setup
   * [[What Operating System should I use?|os]]
   * [[How do I connect to my machine in the lab remotely?|remote access]]
@@ -24,7 +29,3 @@
   * (Coming soon) [[Creating a custom Linux image for the Ultra96 board]]
   * (Coming soon) [[Creating a custom Linux image for the UltraZed board]]
 
-## Tutorials on Basic Tools/Techniques
-  * [Create a Linux VM](CreateLinuxVM)
-  * [Tcl for Vivado](TclVivado)
-  * [Python Virtual Environments](PythonVirtualEnvironments)
