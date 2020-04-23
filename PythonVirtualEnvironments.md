@@ -1,4 +1,4 @@
-If you do anything with Python at all, you need to learn about virtual environments.  The reason is that O/S's come with a Python installed.  If it is not what you want, by far the easiest and cleanest solution is to create a virtual environment within which you can install just what you want.
+If you do anything with Python at all, you need to learn about virtual environments.  The reason is that O/S's come with a Python installed.  If it is not what you want, by far the easiest and cleanest solution is to create a virtual environment within which you can install just what you want.  This gives you a self-contained Python environment and avoids messing with the system-wide Python.
 
 The follow instructions were taken from [this project](https://github.com/byuccl/JText).
 
