@@ -39,10 +39,10 @@ A reboot always seems to fix it.
 ### A Possible Fix
 According to [this website](https://superuser.com/questions/1368061/ubuntu-vm-no-network-interface-no-ui), 
 add the following to the file /etc/network/interfaces:
-
-  auto ens33
-  iface ens33 inet dhcp
-
+```
+auto ens33
+iface ens33 inet dhcp
+```
 This should keep the interface up.
 
 ## Bringing a Network Interface Back up
