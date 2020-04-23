@@ -38,7 +38,7 @@ source ~/.local/bin/virtualenvwrapper.sh
 export WORKON_HOME=~/.virtualenvs
 source /usr/local/bin/virtualenvwrapper.sh
 ```
-**Third** - Activate the virtual environment. Run the command below:
+**Third** - Reload from .bashrc or .bash_profile. Run the command below:
 ```
 # for Ubuntu
 source ~/.bashrc
