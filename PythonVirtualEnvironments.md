@@ -65,7 +65,7 @@ workon
 lsvirtualenv -b
 ```
 
-**Last** - Enter, exit and delete your own virtual environment.
+**Sixth** - Enter, exit and delete your own virtual environment.
 
 Run the command ```workon Myvirenv_py3``` to enter the "Myvirenv_py3" environment.
 
@@ -73,6 +73,8 @@ Run the command ```deactivate``` to exit the current virtual environment.
 
 If you want to delete one specific virtual environment (for example the "Myvirenv_py3"), run the command ```rmvirtualenv Myvirenv_py3```.
 
+**Last** - Use your virtual environment
 
+Once your virtual environment is activated (you can tell by the new info prepended to the command prompt), anything you install using pip and the like will install ONLY into that virtual environment. When you exit the environment, it will all be invisible and your system will be like it originally was.
 ----------------------------------
 Initially created by Brent Nelson, April 2020.
