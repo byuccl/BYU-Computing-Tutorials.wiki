@@ -47,8 +47,8 @@ This should keep the interface up.
 
 ## Bringing a Network Interface Back up
 But, if the above doesn't completely work, you may see the ens33 network interface down from time to time.  When this happens, you don't necessarily need to reboot.  You can execute the following to bring it back up:
-
+```
   sudo ifup ens33
-
+```
 Another "ip addr" should show it up and operational.
 
