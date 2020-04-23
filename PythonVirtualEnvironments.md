@@ -1,6 +1,78 @@
 If you do anything with Pythonat all, you need to learn about virtual environments.  The reason is that O/S's come with a Python installed.  If it is not what you want, by far the easiest and cleanest solution is to create a virtual environment within which you can install just what you want.
 
-Step 2 of There is a [tutorial here](https://github.com/byuccl/GoogleDeviceRep/wiki/Symbiflow-prjxray-Bootcamp).  It is in the context of installing prjxray from Github but it can get you started with some basic introductory material.
+The follow instructions were taken from [this project](https://github.com/byuccl/JText).
+
+# Create a Python Virtual Environment
+
+Here are the steps of installing virtual environment.
+
+**First** - Install the package. Run the commands below:
+```
+# for Ubuntu system
+# This first step will make 'python' run python3 instead of python (needed for 16.04 Ubuntu, for example)
+sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 1
+pip3 install virtualenv
+pip3 install virtualenvwrapper
+
+# for Mac system
+sudo pip3 install virtualenv
+sudo pip3 virtualenvwrapper
+```
+**Second** - Add the environment variable to the system path. Run the command below:
+```
+# for Ubuntu system
+mkdir $HOME/.virtualenvs
+vim ~/.bashrc
+
+# for Mac system
+mkdir ~/.virtualenvs
+vim ~/.bash_profile
+```
+Add the following two lines of codes into the end of **.bashrc**(for Ubuntu)  or **.bash_profile**(for Mac) file, then save it.
+```
+# for Ubuntu system
+export WORKON_HOME=$HOME/.virtualenvs
+source ~/.local/bin/virtualenvwrapper.sh
+
+# for Mac system
+export WORKON_HOME=~/.virtualenvs
+source /usr/local/bin/virtualenvwrapper.sh
+```
+**Third** - Activate the virtual environment. Run the command below:
+```
+# for Ubuntu
+source ~/.bashrc
+
+# for Mac
+source ~/.bash_profile
+```
+**Fourth** - Testing. Run the command below to test if your installation is right:
+```
+mkvirtualenv --help
+```
+If there are options and usages shown in the screen, **congratulations** you succeed.
+
+**Fifth** - Create your own virtual environment. Run the command below (note that the name "Myvirenv_py3" is not special - you can choose any name you want to use):
+```
+mkvirtualenv -p python3 Myvirenv_py3
+```
+Run the command below to show the list of virtual environments you create.
+```
+# for Ubuntu
+workon
+
+# for Mac
+lsvirtualenv -b
+```
+
+**Last** - Enter, exit and delete your own virtual environment.
+
+Run the command ```workon Myvirenv_py3``` to enter the "Myvirenv_py3" environment.
+
+Run the command ```deactivate``` to exit the current virtual environment.
+
+If you want to delete one specific virtual environment (for example the "Myvirenv_py3"), run the command ```rmvirtualenv Myvirenv_py3```.
+
 
 ----------------------------------
 Initially created by Brent Nelson, April 2020.
