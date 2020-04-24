@@ -11,7 +11,7 @@ So, while it is a mixed bag for simple circuits, essentially _all_ industrial di
 
 If you know Tcl, it is very straightforward to create an equivalent testbench.  This will be illustrated using some examples that you may choose to mimic.  Before we start here are some things to know:
 
-1.  testbench is THE top level module in your design.  That is, it contains your design.
+1. The testbench is THE top level module in your design.  That is, it contains your design.  
 1. A testbench has no input or output ports - it essentially represents the environment your design will operate inside of.
 1. The main components of a testbench include:
   * Local signal declarations
