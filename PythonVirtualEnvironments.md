@@ -6,7 +6,7 @@ The follow instructions were adapted from [the JText Project at BYU](https://git
 
 Here are the steps of installing virtual environment.
 
-**First** - Install the package. Run the commands below:
+_**First**_ - Install the package. Run the commands below:
 ```
 # for Ubuntu system
 # This first step will make 'python' run python3 instead of python (needed for 16.04 Ubuntu, for example)
@@ -18,7 +18,7 @@ pip3 install virtualenvwrapper
 sudo pip3 install virtualenv
 sudo pip3 virtualenvwrapper
 ```
-**Second** - Add the environment variable to the system path. Run the command below:
+_**Second**_ - Add the environment variable to the system path. Run the command below:
 ```
 # for Ubuntu system
 mkdir $HOME/.virtualenvs
@@ -38,7 +38,7 @@ source ~/.local/bin/virtualenvwrapper.sh
 export WORKON_HOME=~/.virtualenvs
 source /usr/local/bin/virtualenvwrapper.sh
 ```
-**Third** - Reload from .bashrc or .bash_profile. Run the command below:
+_**Third**_ - Reload from .bashrc or .bash_profile. Run the command below:
 ```
 # for Ubuntu
 source ~/.bashrc
@@ -46,13 +46,13 @@ source ~/.bashrc
 # for Mac
 source ~/.bash_profile
 ```
-**Fourth** - Testing. Run the command below to test if your installation is right:
+_**Fourth**_ - Testing - run the command below to test if your installation is right:
 ```
 mkvirtualenv --help
 ```
 If there are options and usages shown in the screen, **congratulations** you succeed.
 
-**Fifth** - Create your own virtual environment. Run the command below (note that the name "Myvirenv_py3" is not special - you can choose any name you want to use):
+_**Fifth**_ - Create your own virtual environment. Run the command below (note that the name "Myvirenv_py3" is not special - you can choose any name you want to use):
 ```
 mkvirtualenv -p python3 Myvirenv_py3
 ```
@@ -65,7 +65,7 @@ workon
 lsvirtualenv -b
 ```
 
-**Sixth** - Enter, exit and delete your own virtual environment.
+_**Sixth**_ - Enter, exit and delete your own virtual environment.
 
 Run the command ```workon Myvirenv_py3``` to enter the "Myvirenv_py3" environment.
 
@@ -73,7 +73,7 @@ Run the command ```deactivate``` to exit the current virtual environment.
 
 If you want to delete one specific virtual environment (for example the "Myvirenv_py3"), run the command ```rmvirtualenv Myvirenv_py3```.
 
-**Last** - Use your virtual environment.
+_**Last**_ - Use your virtual environment.
 
 Once your virtual environment is activated (you can tell by the new info prepended to the command prompt), anything you install using pip and the like will install ONLY into that virtual environment. When you exit the environment, it will all be invisible and your system will be like it originally was.
 
