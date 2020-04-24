@@ -230,13 +230,14 @@ If you want your simulation to quit before that, you can stop it early by puttin
     $finish;
   end
 endmodule
+```
 
 The simulation will stop and return control to the GUI.  At this point, if you want you can continue simulating using the Tcl console or the buttons at the top of the simulation window.
 
 A good use for this is to always put a **$finish** in your testbench where you know it finishes its testing (which may be 100000's of ns into the simulation.  Then, once the simulation runs the first 1000ns, you can type:
-
+```
   run -all
-
+```
 in the console window which instructs the simulator to run until it hits a **$finish** command.  This way you don't have to know precisely at what time your simulation will end.  
 
 If you do this, the simulator will print a message to the Tcl console when it finishes, telling you when it ended and why:
