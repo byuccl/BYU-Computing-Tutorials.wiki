@@ -1,4 +1,4 @@
-# Testbenches: An Alternative to Tcl 
+# Testbenches: An Alternative to Tcl for Simulating Digital Designs
 
 Instead of using Tcl from the Tcl command line in Vivado, the more common way to simulate a SystemVerilog design is actually to write a testbench in SystemVerilog itself.  That testbench can be designed to drive values into your design and monitor the outputs for correctness.  This avoids the need for you to manual verify correctness by looking at a waveform display (the waveform display is most useful for _debugging_, not for _design verification_.
 
