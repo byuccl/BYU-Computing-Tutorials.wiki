@@ -125,146 +125,144 @@ module tb();
 endmodule
 ```
 
-So, what happens when you have two //initial// blocks in a testbench?  The simulator will simulate them as if they executed in parallel.  That is, they both are running all the time (or so the simulator makes it seem).  Thus, the clock generator block can run independently of the actual main block that exercises the circuit.
+### Multiple Initial Blocks in a Testbench
+So, what happens when you have two _initial_ blocks in a testbench?  It turns out that the simulator will simulate them as if they executed in parallel.  That is, they are both are running all the time (or so the simulator makes it seem).  Thus, the clock generator block can run independently of the actual main block that exercises the circuit.  In reality, the simulator is a sequential program and so it is designed to give the illusion that the _initial_ blocks are running in parallel.  
 
-
-
-==== Writing a Self-Checking Testbench ====
+## Writing a Self-Checking Testbench ====
 A testbench can have the ability to check to see if your design outputs correct answers.  Here it is for the MUX testbench above:
+```
+// In file tb.sv:
+module tb();
 
-  // In file tb.sv:
-  module tb();
+  logic sel, a, b, q;   // The local signals
   
-    logic sel, a, b, q;   // The local signals
-    
-    mux2 M0(sel, a, b, q);  // The instantiation
-    
-    // A function definition to help us check correctness
-    function void checkData(logic expected);
-      if (expected != q) begin
-        $display("ERROR at time %t: got a %d but expected a %d", $time, q, expected);
-        error_count++;
-      end
-    endfunction
-    
-    initial begin   
-      sel = 0;      // Set initial values
-      a = 0;
-      b = 0;
-      #10ns;        // Run for 10ns
-      checkData(0);
-      
-      sel = 0;      // Do it again
-      a = 1;
-      b = 0;
-      #10ns;
-      checkData(1);
-      
-      sel = 1;      // And again...
-      a = 1;
-      b = 0;
-      #10ns;
-      checkData(0);
-      
-      // and so on...
-      
+  mux2 M0(sel, a, b, q);  // The instantiation
+  
+  // A function definition to help us check correctness
+  function void checkData(logic expected);
+    if (expected != q) begin
+      $display("ERROR at time %t: got a %d but expected a %d", $time, q, expected);
+      error_count++;
     end
-  endmodule
+  endfunction
+  
+  initial begin   
+    sel = 0;      // Set initial values
+    a = 0;
+    b = 0;
+    #10ns;        // Run for 10ns
+    checkData(0);
+    
+    sel = 0;      // Do it again
+    a = 1;
+    b = 0;
+    #10ns;
+    checkData(1);
+    
+    sel = 1;      // And again...
+    a = 1;
+    b = 0;
+    #10ns;
+    checkData(0);
+    
+    // and so on...
+    
+  end
+endmodule
+```
 
-This testbench uses a function to check correctness and has a $display() function to print messages to the console.  
+This testbench uses a function to check correctness and has a _$display()_ function to print messages to the console.  
 
-SystemVerilog supports not only functions, but also //tasks//.  A task is like a function except a) it //cannot// return a value and b) it //can// advance simulation time.  Using a task, the above testbench could be rewritten like this:
+SystemVerilog supports not only functions, but also _tasks_.  A task is like a function except a) it **cannot** return a value and b) it **can* advance simulation time.  Using a task, the above testbench could be rewritten like this:
+```
+module tb();
 
-  module tb();
-  
-    logic sel, a, b, q;   // The local signals
-  
-    mux2 M0(sel, a, b, q);  // The instantiation
-  
-    // A function definition to help us check correctness
-    function void checkData(logic expected);
-      if (expected != q) begin
-        $display("ERROR at time %t: got a %d but expected a %d", $time, q, expected);
-        error_count++;
-      end
-    endfunction
-  
-    task applyValuesAndCheck(logic sin, ain, bin, expected);
-      sel = sin;
-      a = ain;
-      b = bin;
-      #10ns;
-      checkData(expected);
-    endtask
-  
-    initial begin   
-      applyValuesAndCheck(0, 0, 0, 0);
-      applyValuesAndCheck(0, 1, 0, 1);
-      applyValuesAndCheck(1, 1, 0, 0);
-  
-      // and so on...
-      
+  logic sel, a, b, q;   // The local signals
+
+  mux2 M0(sel, a, b, q);  // The instantiation
+
+  // A function definition to help us check correctness
+  function void checkData(logic expected);
+    if (expected != q) begin
+      $display("ERROR at time %t: got a %d but expected a %d", $time, q, expected);
+      error_count++;
     end
-  endmodule
+  endfunction
 
-The testbench just got much, much shorter. Importantly, the actual interesting stuff (the values to apply and the expected answers) are concentrated in just a few lines of code, making it easy to understand and to add new combinations without much typing.
+  task applyValuesAndCheck(logic sin, ain, bin, expected);
+    sel = sin;
+    a = ain;
+    b = bin;
+    #10ns;
+    checkData(expected);
+  endtask
 
-Also, the list of inputs and expected values could be stored in an array or read from a file.  
+  initial begin   
+    applyValuesAndCheck(0, 0, 0, 0);
+    applyValuesAndCheck(0, 1, 0, 1);
+    applyValuesAndCheck(1, 1, 0, 0);
+
+    // and so on...
+    
+  end
+endmodule
+```
+
+The testbench just got much, much shorter (and simpler). Importantly, the actual interesting stuff (the values to apply and the expected answers) are concentrated in just a few lines of code, making it (a) easy to understand and (b) easy to add new input combinations without much typing.
+
+Also, since SystemVerilog _is_ a full-featured programming language it has features so that the list of inputs and expected values could be stored in an array, read from a file, etc. 
 
 A similar structure could be applied to the construction of a testbench for a sequential circuit.  
 
-/*
-And, it could go on and on and on.  For example, there is a whole object oriented side to SystemVerilog (which can only be used in testbenches) so that advanced test frameworks can be constructed (we teach a graduate course on that topic).  So, did you really think they simulate their quad-core Pentium processor designs containing billions of transistors at Intel by typing Tcl scripts in by hand?  :-)
-*/
+And, it could go on and on and on.  For example, there is a whole object oriented side to SystemVerilog (which can only be used in testbenches) so that advanced test frameworks can be constructed (we teach a graduate course on that topic from time to time - ECEn 620).  
 
-
-==== Using $finish ====
+## Using $finish
 By default, when you start a simulation in Vivado it will run for a set amount of time (1000ns) and then stop, awaiting further input from you.
 
-If you want your simulation to quit before that, you can stop it early by putting a $finish call into your testbench like this:
+If you want your simulation to quit before that, you can stop it early by putting a **$finish** call into your testbench like this:
+```
+    ...
 
-      ...
-  
-      clr = 0;
-      #100ns;
+    clr = 0;
+    #100ns;
       
-      $finish;
-    end
-  endmodule
+    $finish;
+  end
+endmodule
 
 The simulation will stop and return control to the GUI.  At this point, if you want you can continue simulating using the Tcl console or the buttons at the top of the simulation window.
 
-A good use for this is to always put a $finish in your testbench where you know it finishes its testing (which may be 100000's of ns into the simulation.  Then, once the simulation runs the first 1000ns, you can type:
+A good use for this is to always put a **$finish** in your testbench where you know it finishes its testing (which may be 100000's of ns into the simulation.  Then, once the simulation runs the first 1000ns, you can type:
 
   run -all
 
-in the console window which instructs the simulator to run until it hits a $finish command.  This way you don't have to know precisely at what time your simulation will end.  
+in the console window which instructs the simulator to run until it hits a **$finish** command.  This way you don't have to know precisely at what time your simulation will end.  
 
 If you do this, the simulator will print a message to the Tcl console when it finishes, telling you when it ended and why:
-
+```
   $finish called at time : 2640 ns : File "/home/nelson/cnt/cnt.srcs/sources_1/new/tb.sv" Line 61
+```
 
-
-==== Debugging in Simulation ====
+## Debugging in Simulation ====
 The Vivado simulator has debug capabilities similar to what you find in programming language tools (like gdb for example).  Once you are in simulation mode you can open up your testbench and set breakpoints at various lines.  The simulation will stop when it gets to those lines.  
 
 How do you set a breakpoint?  It is pretty simple - the large circles next to each executable line of testbench code are the breakpoint markers.  Click one, it becomes solid colored, and you have now set a breakpoint at that line.  Click it again, it becomes open, and you have unset the breakpoint.
 
-==== Other Resources To Learn More====
+## Other Resources To Learn More
 If you have read this far, you are definitely interested in learning to simulate more effectively using testbenches. 
 
 Where to go to next? A web search for "verilog testbench" or "systemverilog testbench" will turn up many, many tutorials on the subject.  But, some words of CAUTION are in order:  
   * There is, frankly, a lot of junk out there on the web regarding testbench design so be careful.  For example, some will advocate changing the inputs at the rising of the clock (bad idea - are you feeling lucky?).  
-  * Many will attempt to fix the above bad practice using #0 delays (don't even ask what these are for --- they are a kludgy patch on an already bad design practice).  Instead stick with what was shown above --- changing inputs on the falling edge of the clock is a commonly accepted practice that avoids a number of race problems.
+  * Many will attempt to fix the above bad practice using **#0** delays (don't even ask what these are for --- they are a kludgy patch on an already bad design practice).  Instead stick with what was shown above --- changing inputs on the falling edge of the clock is a commonly accepted practice that avoids a number of race problems.  Later, you will learn that SystemVerilog has automated features to give you even better control on when to apply inputs and when to sample outputs.
   * A final challenge you will have is that if you search for "systemverilog testbench" you will likely find some advanced materials on using the object oriented SystemVerilog features to create very sophisticated testbenches. While this is good, these might be beyond what you are looking for.
 
 So, what to do to learn more?  The basic structure above is perfectly fine for typical testbenches.  Through the use of functions and tasks you can organize and make your testbenches even more efficient.  Then, learn about SystemVerilog's data structures for simulation (arrays, queues, etc).  Finally, learn about loops, file I/O, and the like.
 
 If you would like to learn more, here are some ideas:
 
-  - Read through the testbenches used in the 220 class labs.  Most are written in basic Verilog but some are SystemVerilog.  You can learn from all of them.  
-  - In the past we have taught SystemVerilog-based testing as a grad course in the department.  Talk to the CpE faculty to learn more.
-  - The very best book on the subject is: "SYSTEMVERILOG FOR VERIFICATION - A Guide to Learning the Testbench Language Features", Third Edition by Spear and Tumbush, 2011.  It is what we use in our class.
+1. Read through the testbenches used in your digital design class labs.  Many are written in basic Verilog but some are SystemVerilog.  You can learn from all of them.  
+1. In the past we have taught SystemVerilog-based testing as a grad course in the department.  Talk to the CpE faculty to learn more.
+1. The very best book I know of on the subject is: "SYSTEMVERILOG FOR VERIFICATION - A Guide to Learning the Testbench Language Features", Third Edition by Spear and Tumbush, 2011.  It is what we use in our class here at BYU.
 
 ---------------------------------------
 Created by Brent Nelson, March 2020.
