@@ -4,6 +4,7 @@ Instead of using Tcl from the Tcl command line in Vivado, the more common way to
 
 The rest of this document provides enough information for you to get started and write reasonable testbenches.  It is somewhat specific to the use of Vivado and its simulator.  But, the vast majority of its content applies to all tools.
 
+## Introduction
 If you know SystemVerilog you can use it to write a testbench rather than learn yet another language (Tcl).  The advantage of Tcl, however, is that it is trivial to learn to use for extremely simple testbenches (and that is why we use it in our beginning classes).  However, SystemVerilog has many advanced features which make it possible to write sophisticated testbenches that could not be reasonably coded in Tcl.
 
 So, while it is a mixed bag for simple circuits, essentially //all// industrial digital circuit design simulation is done using testbenches instead of Tcl.  Thus, learning how to write testbenches is a useful skill.
