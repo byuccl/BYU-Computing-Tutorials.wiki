@@ -8,6 +8,7 @@
 ## Lab/Computer Setup
   * [[What Operating System should I use?|os]]
   * [[How do I connect to my machine in the lab remotely?|remote access]]
+  * [[Installing Vivado/Vitis|install_vivado]]
 
 ## Running Software on the ARM Processor
 ### Bare Metal
