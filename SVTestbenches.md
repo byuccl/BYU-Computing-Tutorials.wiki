@@ -7,7 +7,7 @@ The rest of this document provides enough information for you to get started and
 ## Introduction
 If you know SystemVerilog you can use it to write a testbench rather than learn yet another language (Tcl).  The advantage of Tcl, however, is that it is trivial to learn to use for extremely simple testbenches (and that is why we use it in our beginning classes).  However, SystemVerilog has many advanced features which make it possible to write sophisticated testbenches that could not be reasonably coded in Tcl.
 
-So, while it is a mixed bag for simple circuits, essentially //all// industrial digital circuit design simulation is done using testbenches instead of Tcl.  Thus, learning how to write testbenches is a useful skill.
+So, while it is a mixed bag for simple circuits, essentially _all_ industrial digital circuit design simulation is done using testbenches instead of Tcl.  Thus, learning how to write testbenches is a useful skill.
 
 If you know Tcl, it is very straightforward to create an equivalent testbench.  This will be illustrated using some examples that you may choose to mimic.  Before we start here are some things to know:
 
