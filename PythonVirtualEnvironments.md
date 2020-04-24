@@ -5,7 +5,7 @@ The follow instructions were adapted from [the JText Project at BYU](https://git
 # Create a Python Virtual Environment
 
 Here are the steps of installing virtual environment.
-
+-----------------------
 _**First**_ - Install the package. Run the commands below:
 ```
 # for Ubuntu system
@@ -18,6 +18,7 @@ pip3 install virtualenvwrapper
 sudo pip3 install virtualenv
 sudo pip3 virtualenvwrapper
 ```
+-----------------------
 _**Second**_ - Add the environment variable to the system path. Run the command below:
 ```
 # for Ubuntu system
