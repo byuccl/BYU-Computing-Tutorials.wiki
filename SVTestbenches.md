@@ -51,7 +51,7 @@ module tb();
     sel = 0;      // Set initial values
     a = 0;
     b = 0;
-    #10ns;        // Wait for 10ns
+    #10ns;        // Simulate for 10ns
     
     sel = 0;      // Do it again
     a = 1;
