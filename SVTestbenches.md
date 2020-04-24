@@ -38,7 +38,8 @@ module tb();
   
   logic sel, a, b, q;   // The local signals
   
-  mux2 M0(sel, a, b, q);  // The instantiation
+  mux2 DUT(sel, a, b, q);  // The instantiation of the design to be tested.
+                          // This is also know as the design under test (the 'DUT')
     
   // An initial block is a piece of sequential code
   // In general it cannot be synthesized and is used 
@@ -67,60 +68,62 @@ endmodule
 So, if you can write a Tcl script to exercise a combinational circuit you can certainly do one as a SystemVerilog testbench.
 
 
-==== Testbenches for sequential circuits ===
+## Testbenches for sequential circuits
 The major difference here is that there is a clock:
-
-  //In file cnt.sv:
-  module cnt(input wire logic clk, clr, output logic[7:0] q);
-    always_ff @(posedge clk)
-      if (clr)
-        q <= 0;
-      else
-        q <= q + 1;
-  endmodule
+```
+//In file cnt.sv:
+module cnt(input wire logic clk, clr, output logic[7:0] q);
+  always_ff @(posedge clk)
+    if (clr)
+      q <= 0;
+    else
+      q <= q + 1;
+endmodule
+```
 
 and here is the testbench:
+```  
+// In file tb.sv
+module tb();
   
-  // In file tb.sv
-  module tb();
+  logic clk, clr;
+  logic[7:0] q;
+
+  cnt DUT(clk, clr, q);  // Instantiate the design under test (DUT)
+
+  // Here is how we make a clock generator with a 10ns period:
+  initial begin
+    clk = 0;
+    forever clk = #5ns ~clk;
+  end
+
+  // Here is how we assert signals. 
+  // Note, rather than worry about ns, 
+  // we just wait for negative edges of the clock
+  // to change our input signals.  This 
+  // ensures they don't change right at the 
+  // clock rising edge (which, if they did,
+  // would cause a "race" and make you pull your hair out
+  // trying to debug it).
+  initial begin
+    clr = 0;
+    @(negedge clk);  // Wait until the next falling edge of the clock
+
+    clr = 1;
+    @(negedge clk);
+ 
+    clr = 0;
+    repeat(13) @(negedge clk);   // Wait for 13 clock cycles
+
+    clr = 1;
+    repeat(2) @(negedge clk);
     
-    logic clk, clr;
-    logic[7:0] q;
-  
-    cnt MYCNT(clk, clr, q);
-  
-    // Here is how we make a clock generator with a 10ns period:
-    initial begin
-      clk = 0;
-      forever clk = #5ns ~clk;
-    end
-  
-    // Here is how we assert signals. 
-    // Note, rather than worry about ns, 
-    // we just wait for negative edges of the clock
-    // to change our input signals.  This 
-    // ensures they don't change right at the 
-    // clock rising edge (which, if they did,
-    // would cause a "race" and make you pull your hair out
-    // trying to debug it).
-    initial begin
-      clr = 0;
-      @(negedge clk);  // Wait until the next falling edge of the clock
-  
-      clr = 1;
-      @(negedge clk);
-   
-      clr = 0;
-      repeat(13) @(negedge clk);   // Wait for 13 clock cycles
-  
-      clr = 1;
-      repeat(2) @(negedge clk);
-      
-      // and so on...
-      
-  
-    end
-  endmodule
+    // and so on...
+    
+
+  end
+endmodule
+```
 
 So, what happens when you have two //initial// blocks in a testbench?  The simulator will simulate them as if they executed in parallel.  That is, they both are running all the time (or so the simulator makes it seem).  Thus, the clock generator block can run independently of the actual main block that exercises the circuit.
 
