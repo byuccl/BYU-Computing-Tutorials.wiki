@@ -3,6 +3,7 @@
   * [Networking in a Linux VM](NetworkingLinuxVM)
   * [Tcl for Vivado](TclVivado)
   * [Python Virtual Environments](PythonVirtualEnvironments)
+  * [SystemVerilog Testbenches - An Alternative to Tcl](SVTestbenches)
 
 ## Lab/Computer Setup
   * [[What Operating System should I use?|os]]
