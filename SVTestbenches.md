@@ -250,6 +250,8 @@ The Vivado simulator has debug capabilities similar to what you find in programm
 
 How do you set a breakpoint?  It is pretty simple - the large circles next to each executable line of testbench code are the breakpoint markers.  Click one, it becomes solid colored, and you have now set a breakpoint at that line.  Click it again, it becomes open, and you have unset the breakpoint.
 
+Experiment with the features of the simulator to learn what else it has to offer.
+
 ## Other Resources To Learn More
 If you have read this far, you are definitely interested in learning to simulate more effectively using testbenches. 
 
