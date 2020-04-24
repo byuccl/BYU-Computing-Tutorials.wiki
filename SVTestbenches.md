@@ -131,7 +131,7 @@ endmodule
 ### Multiple Initial Blocks in a Testbench
 So, what happens when you have two _initial_ blocks in a testbench?  It turns out that the simulator will simulate them as if they executed in parallel.  That is, they are both are running all the time (or so the simulator makes it seem).  Thus, the clock generator block can run independently of the actual main block that exercises the circuit.  In reality, the simulator is a sequential program and so it is designed to give the illusion that the _initial_ blocks are running in parallel.  
 
-## Writing a Self-Checking Testbench ====
+## Writing a Self-Checking Testbench
 A testbench can have the ability to check to see if your design outputs correct answers.  Here it is for the MUX testbench above:
 ```
 // In file tb.sv:
@@ -176,7 +176,7 @@ endmodule
 
 This testbench uses a function to check correctness and has a _$display()_ function to print messages to the console.  
 
-SystemVerilog supports not only functions, but also _tasks_.  A task is like a function except a) it **cannot** return a value and b) it **can* advance simulation time.  Using a task, the above testbench could be rewritten like this:
+SystemVerilog supports not only functions, but also _tasks_.  A task is like a function except a) it **cannot** return a value and b) it **can** advance simulation time.  Using a task, the above testbench could be rewritten like this:
 ```
 module tb();
 
