@@ -217,10 +217,6 @@ Also, since SystemVerilog _is_ a full-featured programming language it has featu
 
 A similar structure could be applied to the construction of a testbench for a sequential circuit.  
 
-/*
-And, it could go on and on and on.  For example, there is a whole object oriented side to SystemVerilog (which can only be used in testbenches) so that advanced test frameworks can be constructed (we teach a graduate course on that topic from time to time - ECEn 620).  
-*/
-
 ## Using $finish
 By default, when you start a simulation in Vivado it will run for a set amount of time (1000ns) and then stop, awaiting further input from you.
 
