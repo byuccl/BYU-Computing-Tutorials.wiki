@@ -350,3 +350,6 @@ When doing simulation with stimulus values changing on the rising edge of the cl
 The kinds of timing diagrams we use in digital design courses look very different from these simulation waveform traces - they show the inputs changing well before the rising edge of the clock to give time for the input forming logic to function and to accommodate the setup time of the flip flop.  If both stimulus and DUT outputs change at the clock edge, when do you monitor the outputs to check correctness?  There is no time in the waveform that shows the stimulus values and then what the DUT did after the next clock edge.  
 
 In light of that, using the negative edge of the clock or some other method to move the timing of applying stimulus _away_ from the rising edge of the clock will make your waveforms easier to understand and provide a time when your monitor process can sample both inputs and outputs and determine correctness.  In Verilog, the negative edge of the clock is a common way to handle this.  In SystemVerilog, something called _clocking blocks_ can be used to allow you even more control over this - we will learn how to use those in a few weeks.  For now, just be aware of races and choose a coding methodology to eliminate them.
+
+----------------------------
+Originally created by Brent Nelson, 2012.
