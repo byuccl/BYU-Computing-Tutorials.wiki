@@ -1,4 +1,4 @@
-# Verilog Races - An Introduction Especially for VHDL Designers
+# Verilog Testbench/DUT Races - An Introduction
 
 To understand the context for this, note that it was originally created for ECEn 620 at BYU which was focused on design verification and validation at the time.
 
