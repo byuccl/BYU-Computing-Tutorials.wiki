@@ -341,9 +341,11 @@ wires to get to the DUT are assigned values using non-blocking
 assignments, thus eliminating the race.  This is reminiscent of the
 VHDL style of using variables in processes to perform a computation
 followed by a **<=** assignment to a signal to convey the result of the
-computation to the rest of the circuit.  Just be careful: if you then try to use signal c's value after the **<=** assignment above, remember it will not have changed for a delta delay so, in the end, it isn't really like C-code at all.
+computation to the rest of the circuit.  Just be careful: if you then try to use signal c's value after the **<=** assignment above, remember it will not have changed for a delta delay so, in the end, it isn't really like C-code at all.  As you create and edit and moved around code in your testbench it can be easy to end up getting caught by this and so, as good as this method looks, I recommend you don't use this method without creating a set of rules for coding style using it.
 
-A final thought: when doing simulation with stimulus values changing on the rising edge of the clock, your waveforms may be difficult to interpret for a number of reasons.  In your waveforms, it will look as if the stimulus changed at the same time the DUT outputs changed.  Are those DUT outputs in response to the changed inputs or the old inputs?  
+## Final Thoughts
+
+When doing simulation with stimulus values changing on the rising edge of the clock, your waveforms may be difficult to interpret for a number of reasons.  In your waveforms, it will look as if the stimulus changed at the same time the DUT outputs changed.  Are those DUT outputs in response to the changed inputs or the old inputs?  
 
 The kinds of timing diagrams we use in digital design courses look very different from these simulation waveform traces - they show the inputs changing well before the rising edge of the clock to give time for the input forming logic to function and to accommodate the setup time of the flip flop.  If both stimulus and DUT outputs change at the clock edge, when do you monitor the outputs to check correctness?  There is no time in the waveform that shows the stimulus values and then what the DUT did after the next clock edge.  
 
