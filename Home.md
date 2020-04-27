@@ -30,6 +30,6 @@
     * [[Linux Platform Devices and the Device Tree|http://linux427.groups.et.byu.net/wiki/doku.php?id=linux_dt]]
 
 ### Creating custom Linux Images
-  * (Coming soon) [[Creating a custom Linux image for the Ultra96 board]]
+  * [[Creating a custom Linux image for the Ultra96 board|https://github.com/byuccl/FPGA-Tutorials/blob/master/create_linux_image_for_ultra96/ULTRA96_Custom_Linux_Image.pdf]]
   * (Coming soon) [[Creating a custom Linux image for the UltraZed board]]
 
