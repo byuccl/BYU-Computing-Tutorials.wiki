@@ -107,7 +107,7 @@ Pseudo-code for this is as follows:
   - If no '_next' values need copying in step 3 (nothing has changed as a result of the processes' execution) then the circuit has settled and so terminate the loop.  Otherwise, go to step 1 and repeat.
 
 In step 2 above, the assignment statements are executed but the new
-signal values are **not** copied onto the wires until step 3.  
+signal values are **not** copied onto the wires until step 3.
 Therefore, there are no races in the system --- the processes can
 be executed in step 2 in any order and obtain the same result since
 they will all do their computations using the exact same set of signal
