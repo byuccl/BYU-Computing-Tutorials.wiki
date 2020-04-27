@@ -4,6 +4,7 @@
   * [Tcl for Vivado](TclVivado)
   * [Python Virtual Environments](PythonVirtualEnvironments)
   * [SystemVerilog Testbenches - An Alternative to Tcl](SVTestbenches)
+  * [Nelson Discussion of Races](NelsonDiscussionOfRaces)
 
 ## Lab/Computer Setup
   * [[What Operating System should I use?|os]]
