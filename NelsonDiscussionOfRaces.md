@@ -324,7 +324,7 @@ have monitors such as:
 ```
 there will still be a race possibility between the simulus and monitor
 processes which you would have to deal with.  But, at least all the races
-will be within the test bench (as if //that// is a big improvement).
+will be within the test bench (as if _that_ is a big improvement).
 
 Another approach might be to do stimulus like this:
 ```
