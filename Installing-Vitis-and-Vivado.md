@@ -1,3 +1,5 @@
+# Not Finished 
+
 # Download/install
 When you install Vitis, it will automatically install Vivado for you. To install Vitis, the first thing you will need to do is make an account with Xilinx here: https://www.xilinx.com/registration/create-account.html 
 ## Windows or Linux
