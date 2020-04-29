@@ -245,6 +245,9 @@ If you do this, the simulator will print a message to the Tcl console when it fi
   $finish called at time : 2640 ns : File "/home/nelson/cnt/cnt.srcs/sources_1/new/tb.sv" Line 61
 ```
 
+## Printing a Summary
+You will notice in the testbenches above an error count signal was incremented every time an error occurs.  It makes sense to print a summary statement of the number of errors that occurred before the $finish statement is executed.
+
 ## Debugging in Simulation 
 The Vivado simulator has debug capabilities similar to what you find in programming language tools (like gdb for example).  Once you are in simulation mode you can open up your testbench and set breakpoints at various lines.  The simulation will stop when it gets to those lines.  
 
