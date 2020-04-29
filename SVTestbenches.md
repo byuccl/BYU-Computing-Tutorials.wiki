@@ -69,7 +69,7 @@ module tb();
 endmodule
 ```
 So, if you can write a Tcl script to exercise a combinational circuit you can certainly do one as a SystemVerilog testbench - the syntax and structure is just different.  And, to simulate, you would fire up your simulator but specify that the testbench is the top level module.  Once the simulation, 
-by default Vivado will initially run the simulation for a set amount of time (1000ns) and then stop, awaiting further input from you. If you would like to simulate further, you can drive it by typing commands into the Tcl console such as "run 300ns".
+by default Vivado will initially run the simulation for a set amount of time (1000ns) or until the testbench ends (meaning all the statements in the _initial_ block have executed).  It will then stop, awaiting further input from you. If you would like to simulate further, you can drive it by typing commands into the Tcl console such as "run 300ns".
 
 ## Testbenches for sequential circuits
 The major difference here is that there is a clock:
