@@ -138,6 +138,7 @@ A testbench can have the ability to check to see if your design outputs correct 
 module tb();
 
   logic sel, a, b, q;   // The local signals
+  int error_count = 0;  // Define an error count variable and set it to 0
   
   mux2 M0(sel, a, b, q);  // The instantiation
   
@@ -145,7 +146,7 @@ module tb();
   function void checkData(logic expected);
     if (expected != q) begin
       $display("ERROR at time %t: got a %d but expected a %d", $time, q, expected);
-      error_count++;
+      error_count+= 1;
     end
   endfunction
   
