@@ -68,9 +68,7 @@ module tb();
   end
 endmodule
 ```
-So, if you can write a Tcl script to exercise a combinational circuit you can certainly do one as a SystemVerilog testbench.
-
-
+So, if you can write a Tcl script to exercise a combinational circuit you can certainly do one as a SystemVerilog testbench - the syntax and structure is just different.
 ## Testbenches for sequential circuits
 The major difference here is that there is a clock:
 ```
