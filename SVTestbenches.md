@@ -77,7 +77,8 @@ If you don't want Vivado to initially simulate for 1000ns, you can change that w
 ```
 set_property -name {xsim.simulate.runtime} -value 100ns -objects [get_filesets sim_1]
 ```
-You can also execute it at any time you have a project open and it will set the project to always use that time period.
+
+Once you execute that command with a project open in the GUI, it will set the project to always use that time period.
 
 ## Testbenches for sequential circuits
 The major difference here is that there is a clock:
