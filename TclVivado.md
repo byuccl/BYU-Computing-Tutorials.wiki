@@ -49,7 +49,7 @@ Here is a basic compilation script which will compile all the HDL files in the c
         # Create a design for a specific part
         link_design -part xc7a100t-csg324-3
         
-        # Compile any .sv, .v, and .vhd files that exist
+        # Compile any .sv, .v, and .vhd files that exist in the current directory
         if {[glob -nocomplain *.sv] != ""} {
     	puts "Reading SV files..."
     	read_verilog -sv [glob *.sv]
