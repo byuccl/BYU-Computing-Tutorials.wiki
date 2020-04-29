@@ -259,7 +259,7 @@ How do you set a breakpoint?  It is pretty simple - the large circles next to ea
 
 Experiment with the features of the simulator to learn what else it has to offer.
 
-## Other Resources To Learn More
+## Moving On
 If you have read this far, you are definitely interested in learning to simulate more effectively using testbenches. 
 
 Where to go to next? A web search for "verilog testbench" or "systemverilog testbench" will turn up many, many tutorials on the subject.  But, some words of CAUTION are in order:  
@@ -273,7 +273,7 @@ So, what to do to learn more?  The basic structure above is very good for typica
 * Learn about SystemVerilog's data structures.  It has arrays, queues, structs, objects, etc.
 * Learn how to create randomized inputs (SystemVerilog has functions to generate random values) to drive into your design.  If you do this, however, your self-checking testbench will need a new twist - it will need a Golden Model to check whether the circuit did the right thing.  That is, after you drive a random input into your DUT, you then call a function you have written which computes what the DUT should have done.  Then, once you get the DUT's output back you can call a function to see if it did the same thing that the Golden Model did.  If they don't match you have found a design error in your DUT.  
 
-## Randomized Input Testing and Golden Testbenches
+### Randomized Input Testing and Golden Testbenches
 But, you say, the last point above about randomized inputs requires you to write a Golden Model which has the same functionality as the DUT.  Doesn't that mean you have do a whole 2nd design to write the Golden Model?
 
 NO!  Your DUT is likely a complex sequential circuit which takes multiple clock cycles to compute a result  it has to interact with memory controllers and I/O subsystems to do its work.  It is likely controlled by a complex finite state machine.  Oh, and it has to be synthesizable SystemVerilog code using just the data types that the synthesizer understands (signals containing one or more bits). 
@@ -281,7 +281,7 @@ NO!  Your DUT is likely a complex sequential circuit which takes multiple clock 
 In contrast, your Golden Model can be essentially a high level program written in SystemVerilog (it does not get synthesized - it exists only for simulation).  It need not model the cycle by cycle behavior of the DUT - it just needs to compute the same result for comparison purposes.  It can use any data type and data structure supported by SystemVerilog such as integers, arrays, fifos, and even objects.  A classical example would be for a simple microprocessor design.  The DUT may take 3-10 cycles to execute each instruction and have to interact with a memory controller and a buss and ...  The Golden Model can just be a function which contains a big CASE statement to compute what the new register values, flags, and memory contents should be given an instruction.  It stores those register values, flag, and memory contents in arrays of values.  
 It has no timing, it knows nothing about clock cycles.  In short, it is a fairly trivial model to write.  Then, during simulation, every time your testbench knows an instruction has completed it can compare the Golden Model's state representation with that in the DUT to see if the DUT has executed correctly.
 
-## For More Reading
+## Other Resources To Learn More
 If you would like to learn more, here are some ideas:
 
 1. Read through the testbenches used in your digital design class labs.  Many are written in basic Verilog but some are SystemVerilog.  You can learn from all of them.  
