@@ -287,9 +287,9 @@ It has no timing, it knows nothing about clock cycles.  In short, it is a fairly
 ## Other Resources To Learn More
 If you would like to learn more, here are some ideas:
 
-1. Read through the testbenches used in your digital design class labs.  Many are written in basic Verilog but some are SystemVerilog.  You can learn from all of them.  
+1. Read through the testbenches used in your digital design class labs.  Many are written in basic Verilog but some are SystemVerilog.  You can learn from all of them but focus on the SystemVerilog one(s).  They were written later and follow the concepts described in this document.
 1. In the past we have taught SystemVerilog-based testing as a grad course in the department.  Talk to the CpE faculty to learn more.
-1. The very best book I know of on the subject is: "SYSTEMVERILOG FOR VERIFICATION - A Guide to Learning the Testbench Language Features", Third Edition by Spear and Tumbush, 2011.  It is what we use in our class here at BYU.
+1. The best book I know of on the subject is: "SYSTEMVERILOG FOR VERIFICATION - A Guide to Learning the Testbench Language Features", Third Edition by Spear and Tumbush, 2011.  It is what we use in our class here at BYU.
 
 ---------------------------------------
 Created by Brent Nelson, March 2020.
