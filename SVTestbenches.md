@@ -247,7 +247,7 @@ If you do this, the simulator will print a message to the Tcl console when it fi
   $finish called at time : 2640 ns : File "/home/nelson/cnt/cnt.srcs/sources_1/new/tb.sv" Line 61
 ```
 
-## Printing a Summary
+## Printing a Simulation Summary
 You will notice in the testbenches above an error count signal was incremented every time an error occurs.  It makes sense to print a summary statement of the number of errors that occurred before the $finish statement is executed.
 
 In fact, you might save all kinds of simulation statistics in your testbench (numbers of tests conducted, what input combinations were covered, ...).  You could then define a function to call before calling **$finish** which prints out a detailed simulation report.  **CAUTION:** recent versions of Vivado have a bug (not yet fixed) where you cannot call **$finish** from inside a function.  So, put your **$finish** statement in the _initial_ block and not inside a function which gets called from the _initial_ block.
