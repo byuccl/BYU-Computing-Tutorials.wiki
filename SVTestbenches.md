@@ -81,8 +81,9 @@ It will then stop, awaiting further input from you. If you would like to simulat
 If you don't want Vivado to initially simulate for 1000ns in the absence of one of the other two conditions, you can change that with a command like this:
 ```
 set_property -name {xsim.simulate.runtime} -value 100ns -objects [get_filesets sim_1]
+
 ```
-\\
+
 Once you execute that command with a project open in the GUI, it will set the project to always use that time period.
 
 ## Testbenches for sequential circuits
