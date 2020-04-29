@@ -250,6 +250,8 @@ If you do this, the simulator will print a message to the Tcl console when it fi
 ## Printing a Summary
 You will notice in the testbenches above an error count signal was incremented every time an error occurs.  It makes sense to print a summary statement of the number of errors that occurred before the $finish statement is executed.
 
+In fact, you might save all kinds of simulation statistics in your testbench (numbers of tests conducted, what input combinations were covered, ...).  You could then define a function to call before calling **$finish** which prints out a detailed simulation report.  **CAUTION:** recent versions of Vivado have a bug (not yet fixed) where you cannot call **$finish** from inside a function.  So, put your **$finish** statement in the _initial_ block and not inside a function which gets called from the _initial_ block.
+
 ## Debugging in Simulation 
 The Vivado simulator has debug capabilities similar to what you find in programming language tools (like gdb for example).  Once you are in simulation mode you can open up your testbench and set breakpoints at various lines.  The simulation will stop when it gets to those lines.  
 
