@@ -31,5 +31,5 @@
 
 ### Creating custom Linux Images
   * [[Creating a custom Linux image for the Ultra96 board|https://github.com/byuccl/FPGA-Tutorials/blob/master/create_linux_image_for_ultra96/ULTRA96_Custom_Linux_Image.pdf]]
-  * [[Creating a custom Linux image for the UltraZed board|https://github.com/byuccl/FPGA-Tutorials/blob/master/create_linux_image_for_ultra96/ULTRA96_Custom_Linux_Image.pdf]]
+  * [[Creating a custom Linux image for the UltraZed board|https://github.com/byuccl/FPGA-Tutorials/blob/master/create_linux_image_for_ultrazed/ultrazed_petalinux_tutorial.pdf]]
 
