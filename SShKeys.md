@@ -26,7 +26,7 @@ or
 * ``scp someuser@remoteMachine.edu:someRemoteFile targetLocationOnMyPC``
 
 And, if you have the same username on both the local and remote machines, then you don't even need to specify
-the ``someuser@`` part in the above commands.
+the ``someuser@`` part in the above commands (it will just fill it in for you).
 
 Using the above you can also easily log into the remote machine as in ``ssh remoteMachine.edu``.  Once you log in to the remote machine, you can always close the connection with ``^D`` (control-D).
 
