@@ -3,6 +3,7 @@
   * [Networking in a Linux VM](NetworkingLinuxVM)
   * [Tcl for Vivado](TclVivado)
   * [Python Virtual Environments](PythonVirtualEnvironments)
+  * [SSH Keys](SShKeys)
   * [SystemVerilog Testbenches - An Alternative to Tcl](SVTestbenches)
   * [Races in Testbenches](RacesInTestbenches)
 
