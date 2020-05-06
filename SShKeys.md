@@ -11,6 +11,7 @@ On the remote machine:
 
 From your own machine:
 * ``ssh-keygen -t rsa -b 4096``
+You can leave all the prompted fields blank.  This will create a public (``id_rsa.pub``) and private (``id_rsa``) key.  The public key can be shared with remote machines, Github, etc (as we will do next), but the private key should remain secret.  With the private key, someone could log in as you.
 
 If file .ssh/authorized_keys does not exist on the remote machine (the common case), just copy the generated key you just generated to the remote machine: 
 * ``scp ~/.ssh/id_rsa.pub username@remoteMachine.edu:~/.ssh/authorized_keys``
@@ -18,7 +19,7 @@ If file .ssh/authorized_keys does not exist on the remote machine (the common ca
 If authorized_keys does exist on the remote machine you will just want to append your new key to that file: 
 * ``cat ~/.ssh/id_rsa.pub | ssh username@remoteMachine.edu "cat - >> ~/.ssh/authorized_keys"``
 
-Now you can copy things over without specifying a password as in:
+Now you can copy things over to a remote machine without specifying a password, as in:
 * ``scp someFileOnMyMachine someuser@remoteMachine.edu:targetLocation``
 
 or
