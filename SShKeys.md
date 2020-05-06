@@ -33,7 +33,19 @@ Using the above you can also easily log into the remote machine as in ``ssh remo
 
 ## Using SSH Keys with Github 
 
+When you clone a Github.com repository, instead of using the https:// link, use the clone command with a URL in this format:
+
+  git clone git@github.com:byuccl/<repo_name>.git 
+
+If it helps, on Github.com, when you click the green Clone button, a hyperlink will appear titled "Use SSH".  Click this, and the repo URL will change to the format above (see image below).
+
 [[images/git_checkout_ssh.png]]
+
+In order to have the git repo work with a SSH remote, you need to register your public key with Github.com.  On Github, go to your **Account Settings** (__This is not the repo settings.  Your SSH key is associated with your account, not with an individual repo__).
+
+In your settings you should see a **SSH and GPG keys** section.  In that section there is a "New SSH key" button, where you can paste in the text from your ''id_rsa.pub'' public key.  
+
+Once you have that saved, you should be able to clone any repo on Github that you have access to, without requiring you to ever enter your username and password.
 
 --------------------------
 Initially created by Brent Nelson, May 2020.
