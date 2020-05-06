@@ -33,7 +33,7 @@ Using the above you can also easily log into the remote machine as in ``ssh remo
 
 ## Using SSH Keys with Github 
 
-![Image](/images/git_checkout_ssh.png?raw=true)
+[[images/git_checkout_ssh.png]]
 
 --------------------------
 Initially created by Brent Nelson, May 2020.
