@@ -31,5 +31,9 @@ the ``someuser@`` part in the above commands (it will just fill it in for you).
 
 Using the above you can also easily log into the remote machine as in ``ssh remoteMachine.edu``.  Once you log in to the remote machine, you can always close the connection with ``^D`` (control-D).
 
+## Using SSH Keys with Github 
+
+![Image](/images/git_checkout_ssh.png?raw=true)
+
 --------------------------
 Initially created by Brent Nelson, May 2020.
