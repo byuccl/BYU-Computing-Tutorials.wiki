@@ -47,7 +47,7 @@ If you already have a repo cloned, you can change the URL using this command:
 
 In order to have the git repo work with a SSH remote, you need to register your public key with Github.com.  On Github, go to your **Account Settings** (_This is not the repo settings.  Your SSH key is associated with your account, not with an individual repo_).
 
-In your settings you should see a **SSH and GPG keys** section.  In that section there is a "New SSH key" button, where you can paste in the text from your ''id_rsa.pub'' public key.  
+In your settings you should see a **SSH and GPG keys** section.  In that section there is a "New SSH key" button, where you can paste in the text from your ``id_rsa.pub`` public key.  
 
 Once you have that saved, you should be able to clone any repo on Github that you have access to, without requiring you to ever enter your username and password.
 
