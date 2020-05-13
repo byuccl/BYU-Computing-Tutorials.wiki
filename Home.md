@@ -7,6 +7,7 @@
   * [SystemVerilog Testbenches - An Alternative to Tcl](SVTestbenches)
   * [Races in Testbenches](RacesInTestbenches)
   * [Tutorial on 'make'](MakeTutorial)
+  * [Vivado 2017.2 on Ubuntu 20.04 LTS](MakeTutorial)
 
 ## Lab/Computer Setup
   * [[What Operating System should I use?|os]]
