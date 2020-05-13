@@ -6,6 +6,7 @@
   * [SSH Keys](SShKeys)
   * [SystemVerilog Testbenches - An Alternative to Tcl](SVTestbenches)
   * [Races in Testbenches](RacesInTestbenches)
+  * [Tutorial on 'make'](MakeTutorial)
 
 ## Lab/Computer Setup
   * [[What Operating System should I use?|os]]
