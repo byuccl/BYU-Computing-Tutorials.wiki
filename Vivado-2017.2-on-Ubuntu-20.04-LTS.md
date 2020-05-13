@@ -1,0 +1,1 @@
+Directions on how to get Vivado 2017.2 to work on Ubuntu 20.04 LTS.
