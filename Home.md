@@ -1,3 +1,6 @@
+***NOTICE: this used to be called FPGA-Tutorials but was recently renamed.  For now it is forwarding from the old address but that likely will change in the future.  Please bookmark the new address.***
+
+
 ## Tutorials on Basic Tools/Techniques
   * [Create a Linux VM](CreateLinuxVM)
   * [Networking in a Linux VM](NetworkingLinuxVM)
