@@ -1,4 +1,4 @@
 ***NOTICE: this used to be called byuccl/FPGA-Tutorials but was recently moved.
 
-The new URL is to [byu-cpe/BYU-Computing-Tutorials](https://github.com/byu-cpu/BYU-Computing-Tutorials).  Please update your bookmarks and then go [there](https://github.com/byu-cpe/BYU-Computing-Tutorials/wiki).**
+The new URL is to the github repository [byu-cpe/BYU-Computing-Tutorials](https://github.com/byu-cpu/BYU-Computing-Tutorials).  Please update your bookmarks and then go [there](https://github.com/byu-cpe/BYU-Computing-Tutorials/wiki).**
 
